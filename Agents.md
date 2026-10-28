@@ -39,7 +39,7 @@ There is currently **no generator script in the repo**; the derived files were p
 - **Orange accent** `#cf8832` (light: `#c27419`) is the Limerlicious signature across all themes: cursor, active tab top border, activity bar, badges, progress bar. Selected list rows and buttons use the matching brown (`#4e3c28` dark). Don't boost or recolor it when adjusting other colors.
 - **Color is earned:** variables, parameters and properties are the default foreground color, not colored. In Modern, properties were explicitly changed from Gruvbox red to match variables.
 - **Italic keywords** in both families: `keyword`, `storage`, `storage.type`, `storage.modifier`, word operators (`new`, `typeof`, `instanceof`…), and semantic `controlKeyword`. Symbol operators (`keyword.operator`) are explicitly `fontStyle: ""`.
-- **Classic** = neutral grays, no color cast; muted VS Code–style syntax palette.
+- **Classic** = neutral gray surfaces, no color cast; text grays have a faint warm cast (hue 35°, saturation 0.10); muted VS Code–style syntax palette.
 - **Modern** = warm Gruvbox Material grays (editor `#292828`, chrome `#32302f`) with Gruvbox syntax colors, saturation boosted 20% over the original Gruvbox values. The user tested lowering Modern's UI warmth and reverted it — keep dark Modern warm.
 
 ### Classic specifics
@@ -47,8 +47,8 @@ There is currently **no generator script in the repo**; the derived files were p
 | Role | Color |
 |---|---|
 | Editor background / chrome | `#2b2b2b` / `#303030` |
-| Foreground / UI text | `#c9c9c9` / `#bdbdbd` |
-| Variables / properties | `#c7c7c7` (`#cfcfcf` TextMate fallback) |
+| Foreground / UI text | `#cecac4` / `#c4beb6` |
+| Variables / properties | `#cdc8c1` (`#d4d0ca` TextMate fallback) |
 | Parameters | `#9cdcfe` |
 | Keywords (italic) | `#368fb8` |
 | Language builtins, storage (italic) | `#54a2c0` |
