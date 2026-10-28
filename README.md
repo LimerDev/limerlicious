@@ -4,9 +4,11 @@ A theme for Visual Studio Code with focus on clean soft look.
 ## Variants
 * **Limerlicious Classic** — neutral dark grays, muted syntax palette, orange accent.
 * **Limerlicious Classic Soft** — Classic with a slightly brighter UI.
+* **Limerlicious Classic Hard** — Classic with a slightly darker UI.
 * **Limerlicious Classic Light** — light version of Classic: neutral light grays, darker syntax colors.
 * **Limerlicious Modern** — Gruvbox Material colors (warm grays, beige text) with the Limerlicious orange accent.
 * **Limerlicious Modern Soft** — Modern with a slightly brighter UI.
+* **Limerlicious Modern Hard** — Modern with a slightly darker UI.
 * **Limerlicious Modern Light** — light version of Modern, using the Gruvbox Material light palette (cream background, brown text).
 
 ## Credits

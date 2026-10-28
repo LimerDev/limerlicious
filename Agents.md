@@ -6,26 +6,29 @@ Inspiration: the themes are inspired by Material and Gruvbox (specifically Gruvb
 
 ## Themes
 
-Two families, three variants each. **Classic and Modern are the sources of truth**; Soft and Light are derived from them.
+Two families, four variants each. **Classic and Modern are the sources of truth**; Soft, Hard and Light are derived from them.
 
 | Label | File | Base | Derived from |
 |---|---|---|---|
 | Limerlicious Classic | `themes/limerlicious_classic.json` | `vs-dark` | — |
 | Limerlicious Classic Soft | `themes/limerlicious_classic_soft.json` | `vs-dark` | Classic, brighter UI |
+| Limerlicious Classic Hard | `themes/limerlicious_classic_hard.json` | `vs-dark` | Classic, darker UI |
 | Limerlicious Classic Light | `themes/limerlicious_classic_light.json` | `vs` | Classic, remapped to light |
 | Limerlicious Modern | `themes/limerlicious_modern.json` | `vs-dark` | — |
 | Limerlicious Modern Soft | `themes/limerlicious_modern_soft.json` | `vs-dark` | Modern, brighter UI |
+| Limerlicious Modern Hard | `themes/limerlicious_modern_hard.json` | `vs-dark` | Modern, darker UI |
 | Limerlicious Modern Light | `themes/limerlicious_modern_light.json` | `vs` | Modern, remapped to light |
 
 History: Classic was "Default", then "Visual Studio". Modern was "Material" (ported from the Zed *Gruvbox Material* theme by tokiory, at `%LOCALAPPDATA%\Zed\extensions\installed\gruvbox-material\themes\gruvbox-material.json`). The old Dark, Dark Neon and Dark Plus variants are gone.
 
-**Any change to Classic or Modern must be carried over to its Soft and Light variants** (or the user told which variants it applies to). When a request names a family ("for modern…") but not a variant, check which ones are meant, or apply to the obvious set and say so.
+**Any change to Classic or Modern must be carried over to its Soft, Hard and Light variants** (or the user told which variants it applies to). When a request names a family ("for modern…") but not a variant, check which ones are meant, or apply to the obvious set and say so.
 
 There is currently **no generator script in the repo**; the derived files were produced by throwaway scripts. The derivation rules are below so they can be reproduced.
 
 ### Derivation rules
 
 - **Soft:** UI `colors` only — every color with HSL lightness < 0.36 and saturation < 0.45 (backgrounds, borders, dark surfaces, accent-brown backgrounds) gets lightness +0.045. Fully transparent values (`…00`) and `#000000` untouched. Syntax colors unchanged.
+- **Hard:** the Soft rule mirrored — same selection, lightness −0.045 instead of +0.045 (e.g. Classic editor `#202020`, Modern editor `#1d1d1d`).
 - **Light:** each distinct dark color is mapped by *role* to a light counterpart — never a plain inversion (inverting makes borders/darker surfaces lighter than the background). Darker-than-editor surfaces (line highlight, tab bar, sticky scroll) get explicit overrides. Syntax colors are darkened versions of the same hues, aiming for ~4–5:1 contrast on the background; comments, Go imports and line numbers deliberately fainter (~2.5–3.7:1). Terminal ANSI colors follow light-background conventions. The orange accent becomes `#c27419` for contrast.
   - Classic Light: neutral grays with a faint warm cast (hue 35°, low saturation).
   - Modern Light: Gruvbox Material light palette, but UI neutrals pulled 80% toward a luminance-matched gray ("neat grey", e.g. editor `#f3f1e8`). Accents and syntax keep Gruvbox light hues.

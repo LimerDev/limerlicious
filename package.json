@@ -30,6 +30,12 @@
         "path": "/themes/limerlicious_classic_soft.json"
       },
       {
+        "id": "limerlicious Classic Hard",
+        "label": "Limerlicious Classic Hard",
+        "uiTheme": "vs-dark",
+        "path": "/themes/limerlicious_classic_hard.json"
+      },
+      {
         "id": "limerlicious Classic Light",
         "label": "Limerlicious Classic Light",
         "uiTheme": "vs",
@@ -46,6 +52,12 @@
         "label": "Limerlicious Modern Soft",
         "uiTheme": "vs-dark",
         "path": "/themes/limerlicious_modern_soft.json"
+      },
+      {
+        "id": "limerlicious Modern Hard",
+        "label": "Limerlicious Modern Hard",
+        "uiTheme": "vs-dark",
+        "path": "/themes/limerlicious_modern_hard.json"
       },
       {
         "id": "limerlicious Modern Light",
