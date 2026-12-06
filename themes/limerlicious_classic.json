@@ -665,6 +665,9 @@
 		"property:go": "#cdc8c1",
 		"struct": "#77b990",
 		"type": "#48cba4",
+		"type.interface:go": { "foreground": "#48cba4", "fontStyle": "italic" },
+		"type.defaultLibrary:go": "#54a2c0",
+		"type.interface.defaultLibrary:go": { "foreground": "#54a2c0", "fontStyle": "italic" },
 		"typeParameter": "#bac79c",
 		"variable": "#cdc8c1",
 	}
