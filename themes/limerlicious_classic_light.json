@@ -40,6 +40,9 @@
 		"editor.selectionHighlightBackground": "#cfd8e340",
 		"editor.wordHighlightBackground": "#cfd8e360",
 		"editor.wordHighlightStrongBackground": "#cfd8e390",
+		"editorBracketHighlight.foreground1": "#8f6f24",
+		"editorBracketHighlight.foreground2": "#938d84",
+		"editorBracketHighlight.foreground3": "#3a76a0",
 		"editorBracketMatch.background": "#cfd8e3",
 		"editorBracketMatch.border": "#cfd8e3",
 		"editorCodeLens.foreground": "#aba295",
@@ -502,6 +505,21 @@
 			}
 		},
 		{
+			"name": "Go — keywords not italic",
+			"scope": "source.go keyword",
+			"settings": {
+				"fontStyle": ""
+			}
+		},
+		{
+			"name": "Go — control keywords (needs gopls keyword semantic tokens off)",
+			"scope": "keyword.control.go",
+			"settings": {
+				"fontStyle": "",
+				"foreground": "#8e4a92"
+			}
+		},
+		{
 			"scope": "keyword.operator",
 			"settings": {
 				"fontStyle": "",
@@ -579,7 +597,7 @@
 				"support.function.builtin.go"
 			],
 			"settings": {
-				"foreground": "#777b1a"
+				"foreground": "#128067"
 			}
 		},
 		{
@@ -596,14 +614,15 @@
 			"name": "Go — built-in primitive types (int, string, bool, byte, rune, error…)",
 			"scope": "support.type.builtin.go",
 			"settings": {
-				"foreground": "#2a7aa0"
+				"foreground": "#1f6e96",
+				"fontStyle": ""
 			}
 		},
 		{
 			"name": "Go — package name",
 			"scope": "entity.name.package.go",
 			"settings": {
-				"foreground": "#3b7ea3"
+				"foreground": "#2c7fbf"
 			}
 		},
 		{
@@ -617,14 +636,14 @@
 			"name": "Go — variable references",
 			"scope": "variable.other.go",
 			"settings": {
-				"foreground": "#2f6f8f"
+				"foreground": "#333333"
 			}
 		},
 		{
 			"name": "Go — struct field access",
 			"scope": "variable.other.property.go",
 			"settings": {
-				"foreground": "#2c7fbf"
+				"foreground": "#333333"
 			}
 		},
 		{
@@ -656,21 +675,25 @@
 		"enum": "#6b7a37",
 		"enumMember": "#6b7a37",
 		"function": "#777b1a",
+		"function:go": "#128067",
 		"interface": "#6b7a37",
 		"jsonPropertyName": "#3b7ea3",
 		"label": "#9a6f12",
 		"method": "#777b1a",
+		"method:go": "#128067",
 		"namespace": "#3b7ea3",
+		"namespace:go": "#2c7fbf",
 		"number": "#4f7f3f",
 		"parameter": "#2c7fbf",
 		"property": "#333333",
 		"property:go": "#333333",
 		"struct": "#2e7a50",
 		"type": "#128067",
-		"type.interface:go": { "foreground": "#128067", "fontStyle": "italic" },
-		"type.defaultLibrary:go": "#2a7aa0",
-		"type.interface.defaultLibrary:go": { "foreground": "#2a7aa0", "fontStyle": "italic" },
+		"type.interface:go": { "foreground": "#857508", "fontStyle": "" },
+		"type.defaultLibrary:go": { "foreground": "#1f6e96", "fontStyle": "" },
+		"type.interface.defaultLibrary:go": { "foreground": "#1f6e96", "fontStyle": "" },
 		"typeParameter": "#6b7a37",
+		"typeParameter:go": "#128067",
 		"variable": "#333333",
 	}
 }

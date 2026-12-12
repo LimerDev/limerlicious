@@ -36,6 +36,9 @@
 		"editor.selectionHighlightBackground": "#2f333940",
 		"editor.wordHighlightBackground": "#2f333960",
 		"editor.wordHighlightStrongBackground": "#2f333990",
+		"editorBracketHighlight.foreground1": "#c8ad74",
+		"editorBracketHighlight.foreground2": "#837e77",
+		"editorBracketHighlight.foreground3": "#7ea7c4",
 		"editorBracketMatch.background": "#2f3339",
 		"editorBracketMatch.border": "#2f3339",
 		"editorCodeLens.foreground": "#3f3f3f",
@@ -500,6 +503,21 @@
 			}
 		},
 		{
+			"name": "Go — keywords not italic",
+			"scope": "source.go keyword",
+			"settings": {
+				"fontStyle": ""
+			}
+		},
+		{
+			"name": "Go — control keywords (needs gopls keyword semantic tokens off)",
+			"scope": "keyword.control.go",
+			"settings": {
+				"fontStyle": "",
+				"foreground": "#be8ec0"
+			}
+		},
+		{
 			"scope": "keyword.operator",
 			"settings": {
 				"fontStyle": "",
@@ -577,7 +595,7 @@
 				"support.function.builtin.go"
 			],
 			"settings": {
-				"foreground": "#ccd49b"
+				"foreground": "#48cba4"
 			}
 		},
 		{
@@ -594,14 +612,15 @@
 			"name": "Go — built-in primitive types (int, string, bool, byte, rune, error…)",
 			"scope": "support.type.builtin.go",
 			"settings": {
-				"foreground": "#54a2c0"
+				"foreground": "#368fb8",
+				"fontStyle": ""
 			}
 		},
 		{
 			"name": "Go — package name",
 			"scope": "entity.name.package.go",
 			"settings": {
-				"foreground": "#89bed6"
+				"foreground": "#9cdcfe"
 			}
 		},
 		{
@@ -615,21 +634,21 @@
 			"name": "Go — variable references",
 			"scope": "variable.other.go",
 			"settings": {
-				"foreground": "#8fc4dd"
+				"foreground": "#cdc8c1"
 			}
 		},
 		{
 			"name": "Go — struct field access",
 			"scope": "variable.other.property.go",
 			"settings": {
-				"foreground": "#9cdcfe"
+				"foreground": "#cdc8c1"
 			}
 		},
 		{
 			"name": "Go — assignment targets",
 			"scope": "variable.other.assignment.go",
 			"settings": {
-				"foreground": "#d4d0ca"
+				"foreground": "#cdc8c1"
 			}
 		},
 		{
@@ -654,21 +673,25 @@
 		"enum": "#bac79c",
 		"enumMember": "#bac79c",
 		"function": "#ccd49b",
+		"function:go": "#48cba4",
 		"interface": "#bac79c",
 		"jsonPropertyName": "#89bed6",
 		"label": "#d7ba7d",
 		"method": "#ccd49b",
+		"method:go": "#48cba4",
 		"namespace": "#89bed6",
+		"namespace:go": "#9cdcfe",
 		"number": "#a6c79c",
 		"parameter": "#9cdcfe",
 		"property": "#cdc8c1",
 		"property:go": "#cdc8c1",
 		"struct": "#77b990",
 		"type": "#48cba4",
-		"type.interface:go": { "foreground": "#48cba4", "fontStyle": "italic" },
-		"type.defaultLibrary:go": "#54a2c0",
-		"type.interface.defaultLibrary:go": { "foreground": "#54a2c0", "fontStyle": "italic" },
+		"type.interface:go": { "foreground": "#ddd08a", "fontStyle": "" },
+		"type.defaultLibrary:go": { "foreground": "#368fb8", "fontStyle": "" },
+		"type.interface.defaultLibrary:go": { "foreground": "#368fb8", "fontStyle": "" },
 		"typeParameter": "#bac79c",
+		"typeParameter:go": "#48cba4",
 		"variable": "#cdc8c1",
 	}
 }

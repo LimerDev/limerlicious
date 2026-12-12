@@ -38,7 +38,7 @@ There is currently **no generator script in the repo**; the derived files were p
 
 - **Orange accent** `#cf8832` (light: `#c27419`) is the Limerlicious signature across all themes: cursor, active tab top border, activity bar, badges, progress bar. Selected list rows and buttons use the matching brown (`#4e3c28` dark). Don't boost or recolor it when adjusting other colors.
 - **Color is earned:** variables, parameters and properties are the default foreground color, not colored. In Modern, properties were explicitly changed from Gruvbox red to match variables.
-- **Italic keywords** in both families: `keyword`, `storage`, `storage.type`, `storage.modifier`, word operators (`new`, `typeof`, `instanceof`…), and semantic `controlKeyword`. Symbol operators (`keyword.operator`) are explicitly `fontStyle: ""`.
+- **Italic keywords** in both families: `keyword`, `storage`, `storage.type`, `storage.modifier`, word operators (`new`, `typeof`, `instanceof`…), and semantic `controlKeyword`. Symbol operators (`keyword.operator`) are explicitly `fontStyle: ""`. Exception: Go keywords in Classic are not italic (`source.go keyword` rule, plus `keyword.control.go`).
 - **Classic** = neutral gray surfaces, no color cast; text grays have a faint warm cast (hue 35°, saturation 0.10); muted VS Code–style syntax palette.
 - **Modern** = warm Gruvbox Material grays (editor `#292828`, chrome `#32302f`) with Gruvbox syntax colors, saturation boosted 20% over the original Gruvbox values. The user tested lowering Modern's UI warmth and reverted it — keep dark Modern warm.
 
@@ -50,6 +50,8 @@ There is currently **no generator script in the repo**; the derived files were p
 | Foreground / UI text | `#cecac4` / `#c4beb6` |
 | Variables / properties | `#cdc8c1` (`#d4d0ca` TextMate fallback) |
 | Parameters | `#9cdcfe` |
+| Go functions / methods (`function:go`, `method:go`) | type teal `#48cba4` (light: `#128067`) |
+| Go interfaces (`type.interface:go`, not italic) | `#ddd08a` yellow (light: `#857508`); built-in `error` is keyword blue |
 | Keywords (italic) | `#368fb8` |
 | Language builtins, storage (italic) | `#54a2c0` |
 | Control keywords (italic, semantic) | `#be8ec0` |
@@ -60,9 +62,23 @@ There is currently **no generator script in the repo**; the derived files were p
 | Structs | `#77b990` |
 | Enums / interfaces / type params | `#bac79c` |
 | Namespaces / packages | `#89bed6` |
+| Go packages (`namespace:go`, `entity.name.package.go`) | same as parameters: `#9cdcfe` (light: `#2c7fbf`) |
 | Comments | `#567e5b` |
 | Error / warning | `#eb6e6e` / `#d7ba7d` |
 | Go import paths | `#707070` |
+| Bracket pairs (levels 1–3) | `#c8ad74` gold, `#837e77` dim gray, `#7ea7c4` blue (light: `#8f6f24`, `#938d84`, `#3a76a0`) — no pink, so Go control keywords stay distinct |
+
+#### Go color rules (Classic)
+
+The user signed off on these rules. Every Go color should follow one of them; check new Go changes against them.
+
+- **Blue** `#9cdcfe` (light `#2c7fbf`): came from outside the function — packages (`database.`), parameters and receivers (`cfg`, `ctx`).
+- **White** `#cdc8c1` (light `#333333`): made here — local variables (`db`, `err`), and fields after the dot (`cfg.DatabaseURL`).
+- **Green** `#48cba4` (light `#128067`): something you call, or a type — functions, methods (`OpenDSQL`), structs and other types (`Config`, `DB`).
+- **Yellow** `#ddd08a` (light `#857508`), not italic: interfaces (`Sender`, `Queue`).
+- **Pink** `#be8ec0` (light `#8e4a92`), not italic: control flow — `if`, `else`, `switch`, `case`, `for`, `range`, `return`, `defer`, `go`…
+
+Other keywords (`func`, `var`, `type`, `struct`, `import`) stay keyword blue `#368fb8` (light `#1f6e96`), not italic. Built-in types (`string`, `int`, `error`, `any`) use that same keyword blue, like C# shows `string`. Type parameters (`T`) are green like other types; gopls never gives them the `interface` modifier, so they can't be yellow. The TextMate `Go — …` rules repeat the same colors, so nothing changes color when gopls finishes loading.
 
 ### Modern specifics
 
@@ -86,6 +102,7 @@ There is currently **no generator script in the repo**; the derived files were p
 
 ## Technical gotchas
 
+- **Go control keywords:** gopls sends every keyword (`if`, `var`, `func`…) as the same semantic token `keyword`, which wins over TextMate. The Classic `keyword.control.go` rule (control keyword pink) only shows when the user turns that token off in VS Code settings: `"gopls": { "ui.semanticTokenTypes": { "keyword": false } }`.
 - **Classic theme files are JSONC** (comments, trailing commas). Edit them textually or strip comments/trailing commas only for *reading*; don't round-trip them through `json.dumps` or the comments are lost. Modern files are plain JSON.
 - **TextMate `fontStyle` inherits** from less specific rules when a more specific rule doesn't set it. So italic on `storage.type` also hits Go builtin types, Java import/package names, and `keyword.other.unit` (`px`) unless those rules set `fontStyle: ""`. Currently they inherit in both families.
 - Theme files can't set fonts, ligatures, line height or UI font weight. The `"editor.lineHeight": 1.5` line in every theme file is ignored by VS Code (README recommends 1.7). Bold fuzzy-match letters are VS Code CSS — not themeable.
